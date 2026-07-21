@@ -1,0 +1,354 @@
+/* ===========================
+   Google Font
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   Variables
+=========================== */
+:root{
+    --bg-dark:#0f172a;
+    --bg-secondary:#1e293b;
+
+    --glass-bg:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.15);
+
+    --text-primary:#ffffff;
+    --text-secondary:#cbd5e1;
+
+    --accent:#4f46e5;
+    --accent-hover:#4338ca;
+
+    --accent-purple:#7c3aed;
+    --accent-pink:#ec4899;
+
+    --input-bg:rgba(255,255,255,0.06);
+
+    --radius:18px;
+
+    --shadow:
+        0 15px 35px rgba(0,0,0,.35);
+
+    --transition:.3s ease;
+}
+
+/* ===========================
+   Reset
+=========================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    background:
+    radial-gradient(circle at top left,#312e81 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed 0%,transparent 30%),
+    linear-gradient(135deg,#0f172a,#111827);
+
+    color:var(--text-primary);
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* ===========================
+   Background Glow
+=========================== */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+    z-index:-1;
+}
+
+body::before{
+    background:#7c3aed;
+    top:-120px;
+    left:-120px;
+}
+
+body::after{
+    background:#2563eb;
+    bottom:-120px;
+    right:-120px;
+}
+
+/* ===========================
+   Wrapper
+=========================== */
+
+.login-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+/* ===========================
+   Glass Card
+=========================== */
+
+.glass-card{
+    width:100%;
+    max-width:500px;
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    padding:40px;
+
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+h2{
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+/* ===========================
+   Tabs
+=========================== */
+
+.login-tabs{
+
+    display:flex;
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:12px;
+
+    padding:6px;
+
+    margin-bottom:30px;
+}
+
+.login-tab{
+
+    flex:1;
+
+    text-align:center;
+
+    padding:12px;
+
+    cursor:pointer;
+
+    color:var(--text-secondary);
+
+    border-radius:10px;
+
+    transition:var(--transition);
+
+    font-weight:500;
+}
+
+.login-tab:hover{
+
+    color:#fff;
+
+}
+
+.login-tab.active{
+
+    background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-purple));
+
+    color:white;
+
+    box-shadow:0 10px 20px rgba(79,70,229,.3);
+
+}
+
+/* ===========================
+   Forms
+=========================== */
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--text-secondary);
+
+    font-size:.95rem;
+
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    background:var(--input-bg);
+
+    color:white;
+
+    outline:none;
+
+    transition:var(--transition);
+
+    font-size:15px;
+
+}
+
+.form-control::placeholder{
+
+    color:#94a3b8;
+
+}
+
+.form-control:focus{
+
+    border-color:var(--accent);
+
+    box-shadow:
+    0 0 0 4px rgba(79,70,229,.2);
+
+}
+
+/* Select */
+
+select.form-control{
+
+    cursor:pointer;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn{
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(
+    135deg,
+    var(--accent),
+    #6366f1);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 10px 25px rgba(79,70,229,.35);
+
+}
+
+.btn:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===========================
+   Paragraph
+=========================== */
+
+p{
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:600px){
+
+    .glass-card{
+
+        padding:28px;
+
+    }
+
+    h2{
+
+        font-size:1.7rem !important;
+
+    }
+
+    .login-tabs{
+
+        flex-direction:column;
+        gap:8px;
+
+    }
+
+}

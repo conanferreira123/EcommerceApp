@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Commerce Store</title>
+    <link rel="stylesheet" href="style/login.css">
+</head>
+<body>
+    <div class="login-wrapper">
+    <div class="glass-card login-card">
+
+        <h2 style="text-align: center; margin-bottom: 1.5rem; font-size: 2rem;">
+            Access Panel
+        </h2>
+
+        <div class="login-tabs">
+            <div class="login-tab active" id="customer-tab">
+                Customer
+            </div>
+
+            <div class="login-tab" id="manager-tab">
+                Manager (Admin)
+            </div>
+        </div>
+
+        <!-- Customer Form -->
+        <form id="customer-form">
+
+            <input type="hidden" name="role" value="Customer">
+
+
+            <div class="form-group">
+                <label class="form-label" for="customer-email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    id="customer-email"
+                    name="email"
+                    placeholder="john@example.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="customer-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    class="form-control"
+                    id="customer-password"
+                    name="password"
+                    placeholder="Enter a password"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="width:100%;"
+            >
+                Login
+            </button>
+
+        </form>
+
+        <div id="customer-register-link" style="text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+            New here?
+            <a href="register.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">Create an account</a>
+        </div>
+
+        <!-- Manager Form -->
+        <form id="manager-form" style="display:none;">
+
+            <input type="hidden" name="role" value="Manager">
+
+            <p
+                style="
+                    color: var(--text-secondary);
+                    margin-bottom: 1.5rem;
+                    text-align: center;
+                    font-size: 0.95rem;
+                ">
+                Manager Control Access.
+                Gain access to add/remove products and view/process customer orders.
+            </p>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="
+                    width:100%;
+                    background: linear-gradient(
+                        135deg,
+                        var(--accent-purple),
+                        var(--accent-pink)
+                    );
+                "
+            >
+                Enter as Manager
+            </button>
+
+        </form>
+
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

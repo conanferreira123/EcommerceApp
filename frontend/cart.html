@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+    <link rel="stylesheet" href="style/cart.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; font-size: 1.2rem;">
+            🛒 E-Store <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-secondary);">(Shopping Cart)</span>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <span id="user-greeting" style="font-size: 0.9rem; color: var(--text-secondary);">Welcome, Customer</span>
+            <a href="customer_dashboard.html" style="color: var(--text-secondary); text-decoration: none;">Catalog</a>
+            <a href="cart.html" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Cart</a>
+            <a href="orders.html" style="color: var(--text-secondary); text-decoration: none;">My Orders</a>
+            <button id="logout-btn" class="btn btn-secondary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.25rem;">
+            Your Shopping Cart
+        </h1>
+
+        <p style="color: var(--text-secondary);">
+            Review your items and complete your purchase directly below.
+        </p>
+    </div>
+
+    <!-- Cart Content -->
+    <div id="cart-container">
+        <div class="glass-card">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        <!-- Cart items inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-box" style="width: 100%; max-width: 500px;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Purchase Options</h3>
+                    
+                    <!-- Direct Payment Selection -->
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Select Payment Method:</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <label style="flex: 1; border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.75rem; cursor: pointer; background: rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="payment_type" value="Cash" checked id="pay-cash">
+                                <span>💵 Cash on Delivery</span>
+                            </label>
+                            <label style="flex: 1; border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.75rem; cursor: pointer; background: rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="payment_type" value="Card" id="pay-card">
+                                <span>💳 Card Payment</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Details Fields -->
+                    <div id="card-fields" style="display: none; background: rgba(15, 23, 42, 0.4); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem; border: 1px solid var(--glass-border);">
+                        <div style="margin-bottom: 0.75rem;">
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Cardholder Name</label>
+                            <input type="text" id="card-holder" class="quantity-input" style="width: 100%; text-align: left; padding: 0.5rem 0.75rem;" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Card Number</label>
+                            <input type="text" id="card-num" class="quantity-input" style="width: 100%; text-align: left; padding: 0.5rem 0.75rem;" placeholder="1111222233334444" minlength="12" maxlength="19">
+                        </div>
+                    </div>
+
+                    <div class="summary-row">
+                        <span style="color: var(--text-secondary);">
+                            Total Items:
+                        </span>
+                        <span id="total-items" style="font-weight:600;">
+                            0
+                        </span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Order Total:</span>
+                        <span id="total-price">
+                            $0.00
+                        </span>
+                    </div>
+
+                    <div style="margin-top:1.5rem; display:flex; gap:1rem; justify-content:flex-end;">
+                        <button id="clear-cart-btn" class="btn btn-secondary" onclick="clearCart()">
+                            Clear Cart
+                        </button>
+                        <button id="buy-now-btn" class="btn btn-primary" onclick="buyCartItems()" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                            🛍️ Buy Now / Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty Cart -->
+    <div
+        id="empty-cart"
+        class="glass-card"
+        style="
+            text-align:center;
+            padding:4rem 2rem;
+            display:none;
+        "
+    >
+        <div style="font-size:3rem; margin-bottom:1rem;">
+            🛒
+        </div>
+
+        <h2 style="margin-bottom:.5rem;">
+            Your Cart is Empty
+        </h2>
+
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+            Looks like you haven't added any products to your cart yet.
+        </p>
+
+        <a href="customer_dashboard.html" class="btn btn-primary">
+            Go to Catalog
+        </a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

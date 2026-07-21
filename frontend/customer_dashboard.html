@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Catalog</title>
+    <link rel="stylesheet" href="style/customer.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; font-size: 1.2rem;">
+            🛒 E-Store <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-secondary);">(Customer Panel)</span>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <span id="user-greeting" style="font-size: 0.9rem; color: var(--text-secondary);">Welcome, Customer</span>
+            <a href="customer_dashboard.html" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Catalog</a>
+            <a href="cart.html" style="color: var(--text-secondary); text-decoration: none;">Cart</a>
+            <a href="orders.html" style="color: var(--text-secondary); text-decoration: none;">My Orders</a>
+            <button id="logout-btn" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem; background: var(--bg-secondary);">Logout</button>
+        </div>
+    </nav>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 style="font-size: 2.2rem; margin-bottom: 0.25rem;">
+                Product Catalog
+            </h1>
+
+            <p style="color: var(--text-secondary);">
+                Browse available inventory and build your order.
+            </p>
+        </div>
+
+        <div class="glass-card"
+             style="margin-bottom:0;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;">
+            <div>
+                <div
+                    style="
+                        font-size:.8rem;
+                        color:var(--text-secondary);
+                        text-transform:uppercase;
+                    "
+                >
+                    Your Cart
+                </div>
+
+                <div
+                    style="font-size:1.1rem;font-weight:700;"
+                    id="cart-summary"
+                >
+                    0 Items | $0.00
+                </div>
+            </div>
+
+            <a
+                href="cart.html"
+                class="btn btn-primary"
+                style="padding:.5rem 1rem;font-size:.85rem;"
+            >
+                View Cart
+            </a>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div
+        class="grid"
+        id="product-grid"
+    >
+        <!-- Products inserted here dynamically -->
+    </div>
+
+    <!-- No Products -->
+    <div
+        id="no-products"
+        class="glass-card"
+        style="
+            text-align:center;
+            padding:3rem;
+            display:none;
+        "
+    >
+        <p
+            style="
+                color:var(--text-secondary);
+                font-size:1.1rem;
+                margin-bottom:1rem;
+            "
+        >
+            No products are available in the store right now.
+        </p>
+
+        <p style="font-size:.95rem;">
+            Please check back later.
+        </p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

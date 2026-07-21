@@ -1,0 +1,419 @@
+/* ===========================
+   Customer Dashboard
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+
+    --bg-dark:#0f172a;
+    --bg-secondary:#1e293b;
+
+    --glass-bg:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.15);
+
+    --text-primary:#fff;
+    --text-secondary:#cbd5e1;
+
+    --accent:#4f46e5;
+    --accent-purple:#7c3aed;
+    --accent-pink:#ec4899;
+
+    --radius:18px;
+
+    --shadow:
+    0 15px 35px rgba(0,0,0,.35);
+
+    --transition:.3s ease;
+
+}
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:
+    radial-gradient(circle at top left,#312e81 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed 0%,transparent 30%),
+    linear-gradient(135deg,#0f172a,#111827);
+
+    color:var(--text-primary);
+
+    min-height:100vh;
+
+    padding:40px;
+}
+
+/* Background Glow */
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.35;
+
+    z-index:-1;
+
+}
+
+body::before{
+
+    background:#7c3aed;
+
+    top:-120px;
+    left:-120px;
+
+}
+
+body::after{
+
+    background:#2563eb;
+
+    bottom:-120px;
+    right:-120px;
+
+}
+
+/* Typography */
+
+h1{
+
+    font-size:2.2rem;
+
+    margin-bottom:.4rem;
+
+}
+
+p{
+
+    color:var(--text-secondary);
+
+    line-height:1.6;
+
+}
+
+/* Glass Card */
+
+.glass-card{
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    padding:1.5rem;
+
+}
+
+/* Button */
+
+.btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.btn-primary{
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-purple)
+    );
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 20px rgba(79,70,229,.35);
+
+}
+
+/* Product Grid */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+    margin-top:35px;
+
+}
+
+/* Product Card */
+
+.product-card{
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:var(--shadow);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.45);
+
+}
+
+/* Product Image */
+
+.product-image{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    background:#1e293b;
+
+}
+
+/* Product Body */
+
+.product-body{
+
+    padding:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.product-title{
+
+    font-size:1.2rem;
+
+    font-weight:600;
+
+}
+
+.product-description{
+
+    color:var(--text-secondary);
+
+    font-size:.92rem;
+
+    flex:1;
+
+}
+
+.product-price{
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    color:#60a5fa;
+
+}
+
+.product-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:10px;
+
+}
+
+/* Stock Badge */
+
+.stock{
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    font-size:.8rem;
+
+    font-weight:600;
+
+}
+
+.in-stock{
+
+    background:rgba(34,197,94,.2);
+
+    color:#4ade80;
+
+}
+
+.out-stock{
+
+    background:rgba(239,68,68,.2);
+
+    color:#f87171;
+
+}
+
+/* Quantity Input */
+
+.qty-input{
+
+    width:70px;
+
+    padding:8px;
+
+    border-radius:10px;
+
+    border:none;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    text-align:center;
+
+}
+
+/* Add Button */
+
+.add-cart{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--accent-purple),
+    var(--accent-pink));
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.add-cart:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* Empty State */
+
+#no-products{
+
+    max-width:600px;
+
+    margin:80px auto;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    body > div:first-child{
+
+        flex-direction:column;
+
+        align-items:flex-start !important;
+
+        gap:20px;
+
+    }
+
+    .glass-card{
+
+        width:100%;
+
+    }
+
+    h1{
+
+        font-size:1.8rem;
+
+    }
+
+}

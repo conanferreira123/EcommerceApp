@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Order History</title>
+    <link rel="stylesheet" href="style/orders.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; font-size: 1.2rem;">
+            🛒 E-Store <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-secondary);">(Order History)</span>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <span id="user-greeting" style="font-size: 0.9rem; color: var(--text-secondary);">Welcome, Customer</span>
+            <a href="customer_dashboard.html" style="color: var(--text-secondary); text-decoration: none;">Catalog</a>
+            <a href="cart.html" style="color: var(--text-secondary); text-decoration: none;">Cart</a>
+            <a href="orders.html" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">My Orders</a>
+            <button id="logout-btn" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem; background: var(--bg-secondary);">Logout</button>
+        </div>
+    </nav>
+
+    <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.25rem;">
+            Your Order History
+        </h1>
+
+        <p style="color: var(--text-secondary);">
+            Track status and receipts for your previous purchases.
+        </p>
+    </div>
+
+    <!-- Orders Container -->
+    <div id="orders-container">
+        <!-- Orders will be inserted here dynamically -->
+    </div>
+
+    <!-- Empty Orders -->
+    <div
+        id="no-orders"
+        class="glass-card"
+        style="text-align:center; padding:4rem 2rem; display:none;"
+    >
+        <div style="font-size:3rem; margin-bottom:1rem;">
+            📦
+        </div>
+
+        <h2 style="margin-bottom:.5rem;">
+            No Orders Placed Yet
+        </h2>
+
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+            You haven't bought anything from our store yet.
+        </p>
+
+        <a href="customer_dashboard.html" class="btn btn-primary">
+            Browse Catalog
+        </a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

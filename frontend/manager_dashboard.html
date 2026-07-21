@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Control Dashboard</title>
+    <link rel="stylesheet" href="style/manager.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; font-size: 1.2rem;">
+            🛡️ E-Store Admin Panel <span style="font-size: 0.85rem; font-weight: 400; color: var(--accent-pink);">(Manager Role)</span>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <a href="manager_dashboard.html" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Control Panel</a>
+            <button id="logout-btn" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem; background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));">Logout</button>
+        </div>
+    </nav>
+
+    <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.25rem;">Manager Admin Panel</h1>
+        <p style="color: var(--text-secondary);">Manage catalog inventory, update stock levels, and coordinate customer orders.</p>
+    </div>
+
+    <div class="dashboard-sections">
+        <!-- Products & Inventory Management -->
+        <div>
+            <!-- Add New Product Form -->
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.4rem; margin-bottom: 1.25rem; color: var(--accent-blue);">Add New Product</h2>
+                <form id="add-product-form">
+                    <input type="hidden" name="action" value="add_product">
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="prod-name">Product Name</label>
+                            <input type="text" class="form-control" id="prod-name" name="name" placeholder="E.g., Wireless Mouse" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="prod-cat">Category</label>
+                            <input type="text" class="form-control" id="prod-cat" name="category" placeholder="E.g., Electronics" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="prod-stock">Initial Stock Level</label>
+                            <input type="number" class="form-control" id="prod-stock" name="stock" value="10" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="prod-price">Price ($)</label>
+                            <input type="number" class="form-control" id="prod-price" name="price" value="19.99" min="0.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Product Object</button>
+                </form>
+            </div>
+
+            <!-- Inventory List -->
+            <div class="glass-card">
+                <h2 style="font-size: 1.4rem; margin-bottom: 1.25rem; color: var(--accent-blue);">Store Inventory</h2>
+                
+                <div class="table-responsive" id="inventory-table-container" style="display: none;">
+                    <table class="table" style="font-size: 0.9rem;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Stock Actions</th>
+                                <th style="text-align: right;">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <!-- Products inserted here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fallback when no inventory exists -->
+                <div id="no-inventory" style="display: block;">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">No items in the store database yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Dashboard -->
+        <div class="glass-card">
+            <h2 style="font-size: 1.4rem; margin-bottom: 1.25rem; color: var(--accent-purple);">Customer Orders</h2>
+            
+            <div id="orders-container">
+                <!-- Order cards inserted here dynamically -->
+            </div>
+
+            <!-- Fallback when no orders exist -->
+            <div id="no-orders" style="display: block;">
+                <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">No customer orders placed yet.</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/manager.js"></script>
+</body>
+</html>

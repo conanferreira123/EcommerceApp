@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   Variables
+=========================== */
+
+:root{
+    --bg-dark:#0f172a;
+
+    --glass-bg:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.15);
+
+    --text-primary:#ffffff;
+    --text-secondary:#cbd5e1;
+
+    --accent-blue:#3b82f6;
+    --accent-purple:#7c3aed;
+
+    --danger:#ef4444;
+
+    --radius:18px;
+    --transition:.3s ease;
+
+    --shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+/* ===========================
+   Reset
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:
+    radial-gradient(circle at top left,#312e81 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed 0%,transparent 30%),
+    linear-gradient(135deg,#0f172a,#111827);
+
+    color:var(--text-primary);
+
+    min-height:100vh;
+
+    padding:40px;
+}
+
+/* Background Glow */
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.35;
+
+    z-index:-1;
+
+}
+
+body::before{
+
+    background:#7c3aed;
+
+    top:-120px;
+    left:-120px;
+
+}
+
+body::after{
+
+    background:#2563eb;
+
+    bottom:-120px;
+    right:-120px;
+
+}
+
+/* ===========================
+   Typography
+=========================== */
+
+h1{
+
+    font-size:2.2rem;
+
+    margin-bottom:.4rem;
+
+}
+
+p{
+
+    color:var(--text-secondary);
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   Glass Card
+=========================== */
+
+.glass-card{
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:var(--radius);
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.table-responsive{
+
+    overflow-x:auto;
+
+}
+
+.table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.table th{
+
+    text-align:left;
+
+    padding:15px;
+
+    color:#93c5fd;
+
+    border-bottom:1px solid rgba(255,255,255,.12);
+
+}
+
+.table td{
+
+    padding:15px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:rgba(255,255,255,.04);
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn{
+
+    display:inline-block;
+
+    padding:13px 22px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.btn-primary{
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        var(--accent-blue),
+        var(--accent-purple)
+    );
+
+}
+
+.btn-secondary{
+
+    color:white;
+
+    background:#475569;
+
+}
+
+.btn-danger{
+
+    background:var(--danger);
+
+    color:white;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 20px rgba(59,130,246,.25);
+
+}
+
+/* ===========================
+   Quantity Input
+=========================== */
+
+.quantity-input{
+
+    width:70px;
+
+    padding:8px;
+
+    border-radius:10px;
+
+    border:none;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    text-align:center;
+
+}
+
+/* ===========================
+   Cart Summary
+=========================== */
+
+.cart-summary{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+}
+
+.summary-box{
+
+    width:380px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:15px;
+
+    padding:25px;
+
+}
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:15px;
+
+    font-size:1rem;
+
+}
+
+.summary-total{
+
+    border-top:1px solid rgba(255,255,255,.12);
+
+    padding-top:18px;
+
+    margin-top:18px;
+
+    font-size:1.3rem;
+
+    font-weight:700;
+
+    color:#60a5fa;
+
+}
+
+/* ===========================
+   Empty Cart
+=========================== */
+
+#empty-cart{
+
+    max-width:650px;
+
+    margin:70px auto;
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    h1{
+
+        font-size:1.8rem;
+
+    }
+
+    .summary-box{
+
+        width:100%;
+
+    }
+
+    .cart-summary{
+
+        justify-content:stretch;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .summary-box div:last-child{
+
+        flex-direction:column;
+
+    }
+
+}

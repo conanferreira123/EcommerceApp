@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <link rel="stylesheet" href="style/checkout.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; font-size: 1.2rem;">
+            🛒 E-Store <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-secondary);">(Checkout)</span>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <span id="user-greeting" style="font-size: 0.9rem; color: var(--text-secondary);">Welcome, Customer</span>
+            <a href="customer_dashboard.html" style="color: var(--text-secondary); text-decoration: none;">Catalog</a>
+            <a href="cart.html" style="color: var(--text-secondary); text-decoration: none;">Cart</a>
+            <a href="orders.html" style="color: var(--text-secondary); text-decoration: none;">My Orders</a>
+            <button id="logout-btn" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem; background: var(--bg-secondary);">Logout</button>
+        </div>
+    </nav>
+
+    <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.25rem;">Secure Checkout</h1>
+        <p style="color: var(--text-secondary);">
+            Select your preferred payment method to complete the order.
+        </p>
+    </div>
+
+    <div class="dashboard-sections">
+        <!-- Payment Form -->
+        <div class="glass-card">
+            <h2 style="margin-bottom:1.5rem;font-size:1.5rem;border-bottom:1px solid var(--glass-border);padding-bottom:.5rem;">
+                Payment Method
+            </h2>
+
+            <form id="checkout-form">
+                <div class="payment-methods">
+                    <div class="payment-method-card selected" id="method-cash">
+                        <input type="radio" name="payment_type" value="Cash" checked id="radio-cash">
+                        <div style="font-size:1.5rem;margin-bottom:.5rem;">💵</div>
+                        <div style="font-weight:600;">
+                            Cash on Delivery
+                        </div>
+                        <div style="font-size:.75rem;color:var(--text-secondary);margin-top:.25rem;">
+                            Pay when you receive the items
+                        </div>
+                    </div>
+
+                    <div class="payment-method-card" id="method-card">
+                        <input type="radio" name="payment_type" value="Card" id="radio-card">
+                        <div style="font-size:1.5rem;margin-bottom:.5rem;">💳</div>
+                        <div style="font-weight:600;">
+                            Credit / Debit Card
+                        </div>
+                        <div style="font-size:.75rem;color:var(--text-secondary);margin-top:.25rem;">
+                            Simulate real card transactions
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Details -->
+                <div
+                    class="glass-card payment-details-card"
+                    id="card-details-fields"
+                    style="
+                        display:none;
+                        background:rgba(15,23,42,.5);
+                        padding:1.5rem;
+                        margin-top:1.5rem;
+                        margin-bottom:1.5rem;
+                        border-color:rgba(59,130,246,.25);
+                    "
+                >
+                    <h3
+                        style="
+                            font-size:1.1rem;
+                            margin-bottom:1rem;
+                            color:var(--accent-blue);
+                        "
+                    >
+                        Card Information
+                    </h3>
+
+                    <div class="form-group">
+                        <label class="form-label">Cardholder Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="card-holder"
+                            placeholder="John Doe"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="card-num"
+                            placeholder="1111222233334444"
+                            minlength="12"
+                            maxlength="19"
+                        >
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="width:100%;font-size:1.1rem;padding:1rem;"
+                >
+                    Complete Order
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="glass-card">
+            <h2
+                style="
+                    margin-bottom:1.5rem;
+                    font-size:1.5rem;
+                    border-bottom:1px solid var(--glass-border);
+                    padding-bottom:.5rem;
+                "
+            >
+                Order Review
+            </h2>
+
+            <div id="order-items" style="margin-bottom:1.5rem;">
+                <!-- Items populated dynamically -->
+            </div>
+
+            <div class="summary-box" style="width:100%;text-align:left;">
+                <div class="summary-row" style="margin-bottom:.5rem;">
+                    <span style="color:var(--text-secondary)">Total Items:</span>
+                    <span id="total-items" style="font-weight:600;">0</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total Amount:</span>
+                    <span id="total-price" style="color:var(--accent-blue);">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
