@@ -42,9 +42,13 @@ document.getElementById("customer-form").addEventListener("submit", async functi
             localStorage.setItem("customerId", result.customer_id);
             localStorage.setItem("customerName", result.customer_name);
             window.location.href = "customer_dashboard.html";
-        } else {
+        } else if(result.message.includes("incorrect credentials")) {
             alert(result.message || "Login failed.");
+             document.getElementById("customer-email").value = "";
             document.getElementById("customer-password").value = "";
+        }
+        else{
+            alert(result.message);
         }
     } catch (err) {
         console.error(err);
